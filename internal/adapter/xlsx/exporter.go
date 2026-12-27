@@ -43,7 +43,7 @@ var sheets = []sheet{
 				p.Price.Current, p.Price.Standard, p.Price.OnSale(),
 				strings.Join(all, ", "), strings.Join(inStock, ", "),
 				sizeSense(p.Rating.Aspects), p.Description.Title, p.Description.Subtitle, p.Description.Text,
-				strings.Join(p.Description.Bullets, "\n"), strings.Join(p.Features, ", "), strings.Join(p.Keywords, ", "),
+				strings.Join(p.Description.Bullets, "\n"), features(p.Features), strings.Join(p.Keywords, ", "),
 				p.Rating.Average, p.Rating.Count, p.Rating.RecommendedPct, len(p.Images), len(p.Coordinates),
 				len(p.SizeChart.Measurements), strings.Join(p.Notes, "\n"), p.CrawledAt.Format("2006-01-02 15:04:05"),
 			}}
@@ -109,6 +109,18 @@ var sheets = []sheet{
 			return rows
 		},
 	},
+}
+
+func features(fs []domain.Feature) string {
+	parts := make([]string, 0, len(fs))
+	for _, f := range fs {
+		if f.Description == "" {
+			parts = append(parts, f.Name)
+			continue
+		}
+		parts = append(parts, f.Name+": "+f.Description)
+	}
+	return strings.Join(parts, "\n")
 }
 
 func sizeSense(aspects []domain.AspectRating) string {

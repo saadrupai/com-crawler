@@ -24,6 +24,7 @@ func TestExport_WritesLinkedSheets(t *testing.T) {
 			},
 		},
 		Keywords: []string{"ウェア・服", "ライフスタイル"},
+		Features: []domain.Feature{{Name: "クライマクール", Description: "涼しくドライな着心地。"}, {Name: "UPF50"}},
 		Rating: domain.RatingSummary{Average: 4.8, Count: 3, RecommendedPct: 67,
 			Aspects: []domain.AspectRating{{Name: "Fit", Label: "フィット感", Average: 2.3, Range: 5}}},
 		Reviews:     []domain.Review{{ID: "1", ReviewerID: "harry", Rating: 5, Date: time.Date(2026, 12, 14, 0, 0, 0, 0, time.UTC)}},
@@ -59,6 +60,7 @@ func TestExport_WritesLinkedSheets(t *testing.T) {
 	check("Products", "J2", "J/S, J/M")
 	check("Products", "K2", "J/S")
 	check("Products", "L2", "フィット感: 2.3 / 5")
+	check("Products", "Q2", "クライマクール: 涼しくドライな着心地。\nUPF50")
 	check("Products", "R2", "ウェア・服, ライフスタイル")
 
 	rows, _ := f.GetRows("SizeChart")

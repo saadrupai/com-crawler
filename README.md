@@ -19,7 +19,7 @@ One `.xlsx` file, with every sheet linked by `product_id`:
 
 | Sheet | Contains |
 |---|---|
-| **Products** | URL, name, category, breadcrumb, price, sizes, size sense, description, features, keywords, rating, review count, recommended % |
+| **Products** | URL, name, category, breadcrumb, price, sizes, size sense, description, special features with descriptions, keywords, rating, review count, recommended % |
 | **SizeChart** | every measurement for every size, in the original order |
 | **RatingAspects** | fit, length, quality, comfort, e.g. `2.6 / 5` |
 | **Reviews** | date, rating, title, text, reviewer ID |
@@ -29,6 +29,8 @@ One `.xlsx` file, with every sheet linked by `product_id`:
 ## How it works
 
 I started in the browser's network tab and found the JSON APIs the site itself uses. The crawler reads those instead of scraping HTML, so there are no fragile selectors and no parsing prices out of Japanese text.
+
+The redesign dropped two things from the old product page: the keyword tag cloud and the technology panel. Keywords now come from the product's own attributes (category, type, sport, brand, technology, colour). Each technology's description is the sentence in the product copy that introduces it, for example `クライマクール: 汗を吸収・発散させる…`.
 
 ```
 cmd/crawler            entry point

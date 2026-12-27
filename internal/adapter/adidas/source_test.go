@@ -85,7 +85,7 @@ func TestProduct_MapsAllParts(t *testing.T) {
 	if len(p.Images) != 2 {
 		t.Errorf("want 2 images (video skipped), got %v", p.Images)
 	}
-	if p.Description.Text != "クラシックなデザイン。" || len(p.Description.Bullets) != 3 {
+	if !strings.HasPrefix(p.Description.Text, "クラシックなデザイン。") || len(p.Description.Bullets) != 3 {
 		t.Errorf("description = %+v", p.Description)
 	}
 	wantCoord := []domain.Coordinate{{
@@ -96,11 +96,25 @@ func TestProduct_MapsAllParts(t *testing.T) {
 	if !reflect.DeepEqual(p.Coordinates, wantCoord) {
 		t.Errorf("coordinates = %+v", p.Coordinates)
 	}
-	if want := []string{"ウェア・服", "ライフスタイル", "Tシャツ", "M"}; !reflect.DeepEqual(p.Keywords, want) {
+	if want := []string{"ウェア・服", "Tシャツ", "ライフスタイル", "オリジナルス", "クライマクール", "ブラック"}; !reflect.DeepEqual(p.Keywords, want) {
 		t.Errorf("keywords = %v, want %v", p.Keywords, want)
+	}
+	wantFeat := []domain.Feature{{
+		Name:        "クライマクール",
+		Description: "汗を吸収・発散させるクライマクールテクノロジー搭載の生地が、涼しくドライな着心地を保つ。",
+	}}
+	if !reflect.DeepEqual(p.Features, wantFeat) {
+		t.Errorf("features = %+v", p.Features)
 	}
 	if len(p.Notes) != 0 {
 		t.Errorf("unexpected notes: %v", p.Notes)
+	}
+}
+
+func TestMapFeatures_FallsBackToListingCodes(t *testing.T) {
+	got := mapFeatures(domain.ProductRef{Features: []string{"heat_rdy"}}, productResponse{})
+	if len(got) != 1 || got[0].Name != "heat_rdy" || got[0].Description != "" {
+		t.Errorf("got %+v", got)
 	}
 }
 

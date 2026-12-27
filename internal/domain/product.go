@@ -22,7 +22,7 @@ type Product struct {
 	Sizes       []SizeStock
 	SizeChart   SizeChart
 	Description Description
-	Features    []string
+	Features    []Feature
 	Keywords    []string
 	Coordinates []Coordinate
 	Rating      RatingSummary
@@ -56,6 +56,11 @@ type Measurement struct {
 }
 
 func (c SizeChart) Empty() bool { return len(c.Sizes) == 0 || len(c.Measurements) == 0 }
+
+type Feature struct {
+	Name        string
+	Description string
+}
 
 type Description struct {
 	Title    string

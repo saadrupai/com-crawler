@@ -34,8 +34,8 @@ func mapProduct(baseURL string, ref domain.ProductRef, r productResponse) domain
 			Text:     strings.TrimSpace(r.ProductDescription.Text),
 			Bullets:  r.ProductDescription.USPs,
 		},
-		Features: ref.Features,
-		Keywords: unique(ref.Tags, r.AttributeList.Category, r.AttributeList.Sport, r.AttributeList.Gender),
+		Features: mapFeatures(ref, r),
+		Keywords: mapKeywords(ref, r),
 	}
 
 	for _, b := range r.BreadcrumbList {
@@ -61,6 +61,43 @@ func mapProduct(baseURL string, ref domain.ProductRef, r productResponse) domain
 		})
 	}
 	return p
+}
+
+func mapKeywords(ref domain.ProductRef, r productResponse) []string {
+	a := r.AttributeList
+	return unique(
+		a.Category, a.ProductType, a.Sport, a.SportSubSub, a.Brand,
+		a.Technologies, a.Features, a.Functions, a.SearchColor, ref.Tags,
+	)
+}
+
+func mapFeatures(ref domain.ProductRef, r productResponse) []domain.Feature {
+	names := unique(r.AttributeList.Technologies)
+	if len(names) == 0 {
+		names = unique(ref.Features)
+	}
+	d := r.ProductDescription
+	var out []domain.Feature
+	for _, name := range names {
+		out = append(out, domain.Feature{
+			Name:        name,
+			Description: sentenceMentioning(name, d.Text, d.Subtitle, strings.Join(d.USPs, "\n")),
+		})
+	}
+	return out
+}
+
+func sentenceMentioning(term string, texts ...string) string {
+	for _, t := range texts {
+		for _, line := range strings.Split(t, "\n") {
+			for _, s := range strings.SplitAfter(line, "。") {
+				if s = strings.TrimSpace(s); strings.Contains(s, term) {
+					return s
+				}
+			}
+		}
+	}
+	return ""
 }
 
 func mapPrice(pi pricing) domain.Price {

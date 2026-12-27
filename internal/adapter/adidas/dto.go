@@ -34,10 +34,16 @@ type productResponse struct {
 		VideoURL string `json:"video_url"`
 	} `json:"view_list"`
 	AttributeList struct {
-		Category    flexStrings `json:"category"`
-		Sport       flexStrings `json:"sport"`
-		Gender      flexStrings `json:"gender"`
-		SizeChartID string      `json:"size_chart_id"`
+		Category     flexStrings `json:"category"`
+		Sport        flexStrings `json:"sport"`
+		Brand        flexStrings `json:"brand"`
+		ProductType  flexStrings `json:"productType"`
+		SportSubSub  flexStrings `json:"sportSubSub"`
+		Technologies flexStrings `json:"technologies"`
+		Features     flexStrings `json:"features"`
+		Functions    flexStrings `json:"functions"`
+		SearchColor  flexStrings `json:"search_color"`
+		SizeChartID  string      `json:"size_chart_id"`
 	} `json:"attribute_list"`
 	BreadcrumbList []struct {
 		Text string `json:"text"`
