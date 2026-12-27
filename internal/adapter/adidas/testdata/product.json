@@ -1,0 +1,13 @@
+{"id":"KE3538","product_type":"inline","model_number":"DB785","name":"スリーストライプス Tシャツ",
+ "meta_data":{"keywords":"スリーストライプス Tシャツ"},
+ "view_list":[
+  {"image_url":"https://assets.adidas.com/images/w_500,f_auto,q_auto/a/T_KE3538_01_local2Global.jpg","type":"other"},
+  {"image_url":"https://assets.adidas.com/videos/w_500,f_auto,q_auto/b/T_KE3538_video.jpg","type":"videoasset","video_url":"https://assets.adidas.com/videos/t_videomain/b/T_KE3538_video.mp4"},
+  {"image_url":"https://assets.adidas.com/images/w_500,f_auto,q_auto/c/KE3538_02_laydown.jpg","type":"standard"}],
+ "attribute_list":{"category":"ウェア・服","sport":["ライフスタイル"],"gender":"M","size_chart_id":"size-chart-size-m_tops","size_chart_link":"/on/demandware.store/Sites-adidas-JP-Site/ja_JP/Page-Include?cid=size-chart-size-m_tops"},
+ "breadcrumb_list":[{"text":"オリジナルス","link":"/オリジナルス"},{"text":"ウェア・服","link":"/オリジナルス-ウェア・服"},{"text":" Tシャツ ","link":"/オリジナルス-tシャツ"}],
+ "pricing_information":{"currentPrice":4290,"standard_price":5500,"standard_price_no_vat":5000},
+ "product_description":{"title":"スリーストライプス Tシャツ","subtitle":"レギュラーフィットでアイコニックなスリーストライプスデザインのスタイリッシュなTシャツ。","text":"  クラシックなデザイン。 ","usps":["レギュラーフィット","ラウンドネック","主な素材：綿100%"]},
+ "product_link_list":[
+  {"type":"color-variation","productId":"KE2423","name":"スリーストライプス Tシャツ","url":"/x/KE2423.html","image":"https://assets.adidas.com/i/KE2423.jpg","pricing_information":{"currentPrice":5500}},
+  {"type":"complete-the-look","productId":"KE3571","name":"スプリンター ショーツ","url":"/スプリンター-ショーツ/KE3571.html","image":"https://assets.adidas.com/i/KE3571.jpg","pricing_information":{"currentPrice":6589.0}}]}

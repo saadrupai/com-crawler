@@ -1,0 +1,7 @@
+{"sections":[
+ {"name":"garment-measurement","component":{"title":"実寸サイズ","table":[
+  ["","J/S","J/M","J/L"],
+  ["胸囲","93cm","98cm","100cm"],
+  ["うしろ着丈","70cm","71cm"],
+  ["","","",""]]}},
+ {"name":"size-guide","component":{"title":"メンズ参考サイズ","items":[]}}]}

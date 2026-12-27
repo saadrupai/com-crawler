@@ -4,6 +4,16 @@ package domain
 
 import "time"
 
+// ProductRef is what a listing page tells us about a product before
+// its details page is crawled.
+type ProductRef struct {
+	ID          string
+	ModelNumber string
+	URL         string
+	Features    []string
+	Tags        []string
+}
+
 // Product is one crawled product details page.
 type Product struct {
 	ID          string
@@ -22,7 +32,10 @@ type Product struct {
 	Coordinates []Coordinate
 	Rating      RatingSummary
 	Reviews     []Review
-	CrawledAt   time.Time
+	// Notes lists optional parts that could not be collected, so gaps in
+	// the output are explained instead of silently empty.
+	Notes     []string
+	CrawledAt time.Time
 }
 
 // Price is in Japanese yen, tax included.
