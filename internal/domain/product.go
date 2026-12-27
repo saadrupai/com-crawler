@@ -1,11 +1,7 @@
-// Package domain holds the core entities of the crawler.
-// It has no dependencies on transport, storage or output formats.
 package domain
 
 import "time"
 
-// ProductRef is what a listing page tells us about a product before
-// its details page is crawled.
 type ProductRef struct {
 	ID          string
 	ModelNumber string
@@ -14,7 +10,6 @@ type ProductRef struct {
 	Tags        []string
 }
 
-// Product is one crawled product details page.
 type Product struct {
 	ID          string
 	ModelNumber string
@@ -32,42 +27,34 @@ type Product struct {
 	Coordinates []Coordinate
 	Rating      RatingSummary
 	Reviews     []Review
-	// Notes lists optional parts that could not be collected, so gaps in
-	// the output are explained instead of silently empty.
+
 	Notes     []string
 	CrawledAt time.Time
 }
 
-// Price is in Japanese yen, tax included.
 type Price struct {
 	Current  int
 	Standard int
 }
 
-// OnSale reports whether the current price is below the standard price.
 func (p Price) OnSale() bool { return p.Current > 0 && p.Current < p.Standard }
 
-// SizeStock is one selectable size and whether it can be bought.
 type SizeStock struct {
 	Size      string
 	InStock   bool
 	Available int
 }
 
-// SizeChart keeps garment measurements as ordered data:
-// Sizes[i] lines up with Measurements[n].Values[i].
 type SizeChart struct {
 	Sizes        []string
 	Measurements []Measurement
 }
 
-// Measurement is one row of the size chart, e.g. chest or back length.
 type Measurement struct {
 	Name   string
 	Values []string
 }
 
-// Empty reports whether the product has no size chart.
 func (c SizeChart) Empty() bool { return len(c.Sizes) == 0 || len(c.Measurements) == 0 }
 
 type Description struct {
@@ -77,7 +64,6 @@ type Description struct {
 	Bullets  []string
 }
 
-// Coordinate is a product suggested to complete the look.
 type Coordinate struct {
 	ProductID string
 	Name      string
@@ -93,7 +79,6 @@ type RatingSummary struct {
 	Aspects        []AspectRating
 }
 
-// AspectRating is a slider rating such as fit, length or comfort.
 type AspectRating struct {
 	Name     string
 	Label    string

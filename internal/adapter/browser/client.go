@@ -1,8 +1,3 @@
-// Package browser fetches JSON through a real Chrome tab.
-//
-// adidas.jp sits behind Akamai, which rejects plain HTTP clients. Running the
-// requests as same-origin fetch() calls inside a normal browser session is the
-// simplest reliable transport, and keeps the rest of the code unaware of it.
 package browser
 
 import (
@@ -35,7 +30,6 @@ type Client struct {
 	limiter *rate.Limiter
 }
 
-// New starts Chrome and opens BaseURL so later fetches share its origin and cookies.
 func New(ctx context.Context, cfg Config) (*Client, error) {
 	opts := append(chromedp.DefaultExecAllocatorOptions[:],
 		chromedp.Flag("headless", cfg.Headless),
@@ -51,8 +45,6 @@ func New(ctx context.Context, cfg Config) (*Client, error) {
 		limiter: rate.NewLimiter(rate.Limit(cfg.RatePerSec), 1),
 	}
 
-	// Load the home page like a normal visit and let its scripts settle
-	// before any API call, otherwise the first requests are rejected.
 	if _, err := chromedp.Run(tabCtx, chromedp.Navigate(cfg.BaseURL)); err != nil {
 		c.Close()
 		return nil, fmt.Errorf("open %s: %w", cfg.BaseURL, err)
@@ -76,8 +68,6 @@ type fetchResult struct {
 const fetchJS = `fetch(%q, {headers: {"Accept": "application/json"}})
   .then(async r => ({status: r.status, body: await r.text()}))`
 
-// GetJSON requests path (relative to BaseURL) and decodes the JSON body into v.
-// It retries transient failures with exponential backoff.
 func (c *Client) GetJSON(ctx context.Context, path string, v any) error {
 	var lastErr error
 	for attempt := 0; attempt <= c.cfg.MaxRetries; attempt++ {

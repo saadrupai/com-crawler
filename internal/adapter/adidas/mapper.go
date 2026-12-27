@@ -8,8 +8,6 @@ import (
 	"github.com/saadrupai/com-crawler/internal/domain"
 )
 
-// Mapping is kept free of I/O so it can be tested against saved responses.
-
 const linkCompleteTheLook = "complete-the-look"
 
 func mapListingItem(baseURL string, it listingItem) domain.ProductRef {
@@ -85,9 +83,6 @@ func mapAvailability(r availabilityResponse) []domain.SizeStock {
 	return sizes
 }
 
-// mapSizeChart reads the garment measurement table. Its first row holds the
-// size labels; every following row is a measurement name followed by one
-// value per size, in the same order.
 func mapSizeChart(r sizeChartResponse) domain.SizeChart {
 	for _, s := range r.Sections {
 		if s.Name != "garment-measurement" || len(s.Component.Table) < 2 {
@@ -172,7 +167,6 @@ func firstNonEmpty(vals ...string) string {
 	return ""
 }
 
-// unique merges string lists, dropping blanks and duplicates but keeping order.
 func unique(lists ...[]string) []string {
 	seen := map[string]bool{}
 	var out []string

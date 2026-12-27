@@ -2,9 +2,6 @@ package adidas
 
 import "encoding/json"
 
-// The types below mirror only the fields we use from the adidas.jp JSON APIs.
-// Everything else in the responses is ignored on purpose.
-
 type listingResponse struct {
 	Raw struct {
 		ItemList struct {
@@ -117,8 +114,6 @@ type reviewsResponse struct {
 	} `json:"reviews"`
 }
 
-// flexStrings accepts either a JSON string or an array of strings. Some
-// attributes switch between the two shapes depending on the product.
 type flexStrings []string
 
 func (f *flexStrings) UnmarshalJSON(b []byte) error {
@@ -134,7 +129,6 @@ func (f *flexStrings) UnmarshalJSON(b []byte) error {
 		*f = many
 		return nil
 	}
-	// Unknown shape (object, number): treat as absent rather than failing
-	// the whole product for one optional attribute.
+
 	return nil
 }

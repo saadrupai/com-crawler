@@ -17,9 +17,8 @@ import (
 
 const base = "https://www.adidas.jp"
 
-// fakeGetter serves fixtures by path prefix and records what was requested.
 type fakeGetter struct {
-	routes map[string]string // path prefix -> fixture file
+	routes map[string]string
 	errs   map[string]error
 	calls  []string
 }
@@ -31,7 +30,7 @@ func (f *fakeGetter) GetJSON(_ context.Context, path string, v any) error {
 			return err
 		}
 	}
-	// Longest prefix wins so "/api/products/X/availability" beats "/api/products/X".
+
 	best := ""
 	for prefix := range f.routes {
 		if strings.HasPrefix(path, prefix) && len(prefix) > len(best) {
@@ -125,7 +124,7 @@ func TestProduct_SizesAndChartKeepOrder(t *testing.T) {
 		Sizes: []string{"J/S", "J/M", "J/L"},
 		Measurements: []domain.Measurement{
 			{Name: "胸囲", Values: []string{"93cm", "98cm", "100cm"}},
-			// A short row is padded so values always line up with sizes.
+
 			{Name: "うしろ着丈", Values: []string{"70cm", "71cm", ""}},
 		},
 	}

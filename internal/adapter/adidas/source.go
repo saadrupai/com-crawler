@@ -1,4 +1,3 @@
-// Package adidas turns the adidas.jp JSON APIs into domain products.
 package adidas
 
 import (
@@ -10,16 +9,14 @@ import (
 	"github.com/saadrupai/com-crawler/internal/domain"
 )
 
-// Getter fetches a site-relative path and decodes its JSON body.
-// The browser client implements it; tests use a fake.
 type Getter interface {
 	GetJSON(ctx context.Context, path string, v any) error
 }
 
 type Config struct {
 	BaseURL    string
-	Category   string // listing query, e.g. "メンズ-ウェア・服"
-	MaxReviews int    // per product; 0 means none
+	Category   string
+	MaxReviews int
 }
 
 type Source struct {
@@ -31,8 +28,6 @@ func NewSource(g Getter, cfg Config) *Source {
 	return &Source{get: g, cfg: cfg}
 }
 
-// List walks the category listing until it has limit unique products
-// or runs out of pages.
 func (s *Source) List(ctx context.Context, limit int) ([]domain.ProductRef, error) {
 	var refs []domain.ProductRef
 	seen := map[string]bool{}
@@ -68,9 +63,6 @@ func (s *Source) List(ctx context.Context, limit int) ([]domain.ProductRef, erro
 	return refs, nil
 }
 
-// Product collects one product. The product endpoint is required; sizes,
-// size chart, ratings and reviews are optional and recorded in Notes when
-// missing. A block from the site always aborts.
 func (s *Source) Product(ctx context.Context, ref domain.ProductRef) (domain.Product, error) {
 	var pr productResponse
 	if err := s.get.GetJSON(ctx, "/api/products/"+url.PathEscape(ref.ID), &pr); err != nil {
